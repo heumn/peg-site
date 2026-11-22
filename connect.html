@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Peg — AI setup</title>
+  <link rel="canonical" href="https://ridepeg.com/connect">
+  <meta name="description" content="Connect Peg to Claude or ChatGPT. Describe a workout, get a link, and open it on your iPhone.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/png" href="peg-icon-256.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:light dark;--page:#fff;--ink:#0a0a0a;--secondary:#6b6b6b;--line:rgba(0,0,0,.08);--soft:#f5f5f5;--card:#000;--selected:#fff}
+    *{box-sizing:border-box;margin:0}
+    body{background:var(--page);color:var(--ink);font-family:Manrope,-apple-system,sans-serif;font-size:1rem;font-weight:500;line-height:1.55;-webkit-font-smoothing:antialiased}
+    .wrap{max-width:680px;margin:0 auto;padding:0 1.5rem}
+    a{color:inherit;text-underline-offset:.2em}
+    button{font:inherit;cursor:pointer;touch-action:manipulation}
+    a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex="0"]:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+    .brand{display:inline-flex;align-items:center;gap:.625rem;margin-top:3.5rem;min-height:2.75rem;text-decoration:none}
+    .mark{display:flex;align-items:flex-end;gap:2.5px;height:16px}
+    .mark i{display:block;width:4px;border-radius:2px;background:var(--ink)}
+    .brand span{font-size:.8125rem;font-weight:800;letter-spacing:.24em;color:var(--secondary)}
+    h1{font-size:clamp(40px,8vw,64px);font-weight:800;letter-spacing:-.03em;line-height:1.02;margin-top:4.5rem}
+    h2{font-size:1.1875rem;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+    strong{font-weight:800}
+    .sub{font-size:1.0625rem;line-height:1.55;margin-top:1.5rem;max-width:34em}
+    .flow{display:grid;justify-items:center;gap:.625rem;margin:2.5rem 0 3rem}
+    .bubble{background:var(--soft);border:1px solid var(--line);border-radius:1.125rem 1.125rem 1.125rem .25rem;padding:1rem;max-width:15rem;font-size:.875rem;font-weight:600;line-height:1.5}
+    .flow-arrow{font-size:1.125rem;line-height:1}
+    .flow-arrow::before{content:"↓"}
+    .link-chip{white-space:nowrap;border:1px solid var(--line);border-radius:.75rem;padding:.625rem .75rem;font-size:.8125rem;font-weight:700}
+    .card{width:12rem;aspect-ratio:4/5;background:var(--card);color:#fff;border:1px solid var(--line);border-radius:1.25rem;padding:1.25rem 1.125rem;display:flex;flex-direction:column;box-shadow:0 1rem 2rem rgba(0,0,0,.12)}
+    .wname{font-size:1rem;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+    .wmeta{font-size:.6875rem;font-weight:600;color:#8e8e93;margin-top:.3125rem}
+    .chart{flex:1;display:flex;align-items:center;padding:1.25rem 0}
+    .chart svg{display:block;width:100%;height:auto}
+    .cbrand{display:flex;align-items:center;gap:.375rem}
+    .cmark{display:flex;align-items:flex-end;gap:1.5px;height:11px}
+    .cmark i{display:block;width:2.5px;border-radius:1px;background:#fff}
+    .cbrand span{font-size:.5625rem;font-weight:800;letter-spacing:.22em;color:#8e8e93}
+    .connector{padding:1.5rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .connector h2{font-size:.875rem;font-weight:700;letter-spacing:0}
+    .url-row{display:flex;align-items:center;gap:.5rem;margin-top:.625rem;padding:5px 6px;border:1px solid var(--line);border-radius:14px;background:#f5f5f7}
+    .url{flex:1;min-width:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:clamp(.75rem,calc((100vw - 170px)/12.9),1.5rem);font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:.375rem;min-height:2.75rem;border:1px solid var(--ink);border-radius:.875rem;padding:.6875rem 1.125rem;font-size:.875rem;font-weight:800;line-height:1.5;text-align:center;text-decoration:none;background:var(--ink);color:var(--page)}
+    .button:active,.tab:active{transform:scale(.97)}
+    .button.secondary,.copy{background:var(--page);color:var(--ink)}
+    .copy{width:6.25rem;flex:none;border-color:var(--line);padding:.6875rem .5rem}
+    .url-row .copy{width:5.875rem;padding:.625rem .5rem}
+    .copy .check{display:none;width:1rem;height:1rem;flex-shrink:0;color:#34c759}
+    .copy[data-copied] .check{display:block}
+    .setup{margin-top:2rem}
+    .tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;isolation:isolate;padding:.25rem;border:1px solid var(--line);border-radius:1.125rem;background:var(--soft)}
+    .indicator{position:absolute;z-index:-1;inset:.25rem auto .25rem .25rem;width:calc((100% - .5rem)/2);border:1px solid var(--line);border-radius:.875rem;background:var(--selected);transition:transform 280ms cubic-bezier(.2,.8,.2,1)}
+    .tabs[data-client="chatgpt"] .indicator{transform:translateX(100%)}
+    .tab{min-height:2.75rem;border:0;border-radius:.875rem;background:transparent;color:var(--ink);font-size:.9375rem;font-weight:600}
+    .tab[aria-selected="true"]{font-weight:800}
+    .panel{padding-top:1.5rem}
+    .panel[tabindex="0"]:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:14px}
+    [hidden]{display:none!important}
+    .manual{margin-top:1.5rem}
+    .steps{padding-left:1.5rem;margin-top:1rem}
+    .steps li{padding-left:.375rem;margin-top:.625rem}
+    .steps li::marker{font-weight:800;font-variant-numeric:tabular-nums}
+    .note{font-size:.875rem;color:var(--secondary);margin-top:1.25rem}
+    .note p+p{margin-top:.625rem}
+    .in-chat{margin-top:1.25rem}
+    .section{margin-top:3.5rem}
+    .prompts{display:grid;gap:.75rem;margin-top:1.25rem}
+    .prompt{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem;border:1px solid var(--line);border-radius:1.125rem}
+    .prompt p{flex:1;min-width:0;font-size:.9375rem;max-width:27em}
+    .rows{margin-top:1.25rem}
+    .row{padding:1.25rem 0;border-top:1px solid var(--line)}
+    details{border-top:1px solid var(--line)}
+    summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:2.75rem;padding:1.25rem 0;cursor:pointer;font-weight:700;list-style:none}
+    summary::-webkit-details-marker{display:none}
+    summary::after{content:"+";font-size:1.25rem;font-weight:500;flex-shrink:0}
+    details[open] summary::after{content:"−"}
+    details p{padding:0 0 1.25rem}
+    .trust{margin-top:3.5rem;padding-top:1.5rem;border-top:1px solid var(--line);font-size:.8125rem;color:var(--secondary)}
+    .checked{margin-top:.75rem}
+    .foot{margin:2rem 0 4.5rem}
+    .links{display:flex;flex-wrap:wrap;column-gap:1.625rem;row-gap:.25rem;font-size:.875rem;font-weight:600}
+    .links a{display:inline-flex;align-items:center;min-height:2.75rem;color:var(--secondary);text-decoration:none}
+    .links a:hover{color:var(--ink)}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+    @media (min-width:640px){
+      .flow{grid-template-columns:minmax(0,1fr) auto auto auto 12rem;align-items:center;gap:.625rem;margin:3rem 0}
+      .flow-arrow::before{content:"→"}
+    }
+    @media (prefers-color-scheme:dark){
+      :root{--page:#000;--ink:#f5f5f7;--secondary:#8e8e93;--line:rgba(255,255,255,.16);--soft:#1c1c1e;--card:#1c1c1e;--selected:#3a3a3c}
+      .url-row{background:#1c1c1e}
+    }
+    @media (prefers-reduced-motion:reduce){
+      .indicator{transition:none}
+      .tabs[data-client="chatgpt"] .indicator{left:50%;transform:none}
+      .button:active,.tab:active{transform:none;opacity:.7}
+    }
+    @media (prefers-contrast:more){
+      :root{--line:var(--ink)}
+      .note,.trust,.links a,.brand span{color:var(--ink)}
+      .card{border-color:#8e8e93}
+      .card .wmeta,.card .cbrand span{color:#fff}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html" aria-label="Peg home">
+        <div class="mark" aria-hidden="true"><i style="height:7px"></i><i style="height:16px"></i><i style="height:10px"></i><i style="height:13px"></i></div>
+        <span>PEG</span>
+      </a>
+    </header>
+    <main>
+      <h1>Ask for a workout.</h1>
+      <p class="sub">Tell Claude or ChatGPT the session you want. It sends back a link — tap it on your iPhone and the workout is in Peg.</p>
+
+      <div class="flow" aria-hidden="true">
+        <div class="bubble">5 × 4 min at threshold, my FTP is 270</div>
+        <span class="flow-arrow"></span>
+        <div class="link-chip">ridepeg.com/w…</div>
+        <span class="flow-arrow"></span>
+        <div class="card">
+          <div class="wname">5 × 4 threshold</div>
+          <div class="wmeta">36 min</div>
+          <div class="chart"><svg viewBox="0 0 360 110" focusable="false"><path fill="#fff" d="M0 110V65L20 40V5H60V65H90V5H130V65H160V5H200V65H230V5H270V65H300V5H340V45L360 75V110Z"/></svg></div>
+          <div class="cbrand"><div class="cmark"><i style="height:5px"></i><i style="height:11px"></i><i style="height:7px"></i><i style="height:9px"></i></div><span>PEG</span></div>
+        </div>
+      </div>
+      <p class="sr-only">Describe your session in chat, get a workout link, and open it as a workout in Peg.</p>
+
+      <section class="connector" aria-labelledby="connector-heading">
+        <h2 id="connector-heading">Connector URL</h2>
+        <div class="url-row">
+          <code class="url" id="connector-url">https://ridepeg.com/mcp</code>
+          <button class="button copy" type="button" data-copy="connector-url" aria-label="Copy connector URL"><svg class="check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3 8 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Copy</span></button>
+        </div>
+      </section>
+
+      <section class="setup" aria-label="Set up your chat app">
+        <div class="tabs" role="tablist" aria-label="Chat app" data-client="claude">
+          <span class="indicator" aria-hidden="true"></span>
+          <button class="tab" id="claude-tab" role="tab" type="button" aria-selected="true" aria-controls="claude-panel" tabindex="0">Claude</button>
+          <button class="tab" id="chatgpt-tab" role="tab" type="button" aria-selected="false" aria-controls="chatgpt-panel" tabindex="-1">ChatGPT</button>
+        </div>
+        <div class="panel" id="claude-panel" role="tabpanel" aria-labelledby="claude-tab" tabindex="0">
+          <a class="button" href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Peg&amp;connectorUrl=https%3A%2F%2Fridepeg.com%2Fmcp" target="_blank" rel="noopener noreferrer">Add to Claude<span class="sr-only"> (opens in a new tab)</span></a>
+          <p class="note">Claude fills in the name and URL and shows a warning because the link came from outside. Check it says ridepeg.com, tap Continue, choose No sign-in, then Add.</p>
+          <p class="manual">Or by hand, on claude.ai:</p>
+          <ol class="steps">
+            <li>Open <strong>Customize → Connectors</strong>.</li>
+            <li>Tap <strong>+ Add</strong>, then <strong>Add custom connector</strong>.</li>
+            <li>Name it <strong>Peg</strong>, paste the URL, tap <strong>Continue</strong>.</li>
+            <li>Set Authentication to <strong>No sign-in</strong>, then <strong>Add</strong>.</li>
+          </ol>
+          <div class="note">
+            <p>Add it once on the web or the desktop app. It shows up in the Claude iPhone app the next time you open it.</p>
+            <p>Works on every Claude plan. Free plans allow one custom connector.</p>
+          </div>
+          <p class="in-chat">In a chat: tap <strong>+ → Connectors</strong> and switch Peg on.</p>
+        </div>
+        <div class="panel" id="chatgpt-panel" role="tabpanel" aria-labelledby="chatgpt-tab" tabindex="0" hidden>
+          <a class="button secondary" href="https://chatgpt.com/plugins" target="_blank" rel="noopener noreferrer">Open ChatGPT plugins<span class="sr-only"> (opens in a new tab)</span></a>
+          <ol class="steps">
+            <li>On chatgpt.com, open <strong>Plugins</strong> and tap <strong>+</strong>, then <strong>Add custom MCP server</strong>.</li>
+            <li>Name it <strong>Peg</strong> and paste the URL.</li>
+            <li>Choose <strong>No authentication</strong>, tick <strong>I understand and want to continue</strong>.</li>
+            <li>Tap <strong>Create as a plugin</strong>, then install it.</li>
+          </ol>
+          <p class="note">Adding a server is web-only, and not every ChatGPT plan offers it yet.</p>
+          <p class="in-chat">In a chat: type <strong>@</strong> and pick Peg.</p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="prompts-heading">
+        <h2 id="prompts-heading">Try one of these</h2>
+        <div class="prompts">
+          <div class="prompt">
+            <p id="prompt-threshold">5 × 4 minutes at threshold. My FTP is 270.</p>
+            <button class="button copy" type="button" data-copy="prompt-threshold" aria-label="Copy threshold prompt"><svg class="check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3 8 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Copy</span></button>
+          </div>
+          <div class="prompt">
+            <p id="prompt-endurance">45 minutes of endurance with three 1-minute openers at the end.</p>
+            <button class="button copy" type="button" data-copy="prompt-endurance" aria-label="Copy endurance prompt"><svg class="check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3 8 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Copy</span></button>
+          </div>
+          <div class="prompt">
+            <p id="prompt-ronnestad">Rønnestad 30/15: three sets of thirteen. FTP 250.</p>
+            <button class="button copy" type="button" data-copy="prompt-ronnestad" aria-label="Copy Rønnestad prompt"><svg class="check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3 8 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Copy</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="next-heading">
+        <h2 id="next-heading">What happens next</h2>
+        <div class="rows">
+          <p class="row"><strong>It asks for your FTP</strong> if you haven't said it, so the watts are yours.</p>
+          <p class="row"><strong>It sends a link.</strong> Tap it on your iPhone, then <strong>Open in Peg</strong>.</p>
+          <p class="row"><strong>The workout lands in your library.</strong> It never starts a ride on its own — edit it or ride it when you're ready.</p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="help-heading">
+        <h2 id="help-heading">If it doesn't work</h2>
+        <div class="rows">
+          <details><summary>Claude says it can't reach Peg</summary><p>Check the URL ends in /mcp and Authentication is No sign-in. If you picked the wrong one, remove the connector and add it again — it can't be edited.</p></details>
+          <details><summary>It answers without making a link</summary><p>Switch Peg on for that chat (+ → Connectors in Claude, @Peg in ChatGPT), then ask again.</p></details>
+          <details><summary>The link opens a web page</summary><p>That's expected the first time. Tap Open in Peg; iOS asks once whether to open the app.</p></details>
+          <details><summary>I don't have Peg yet</summary><p><a href="https://apps.apple.com/app/id6794681979">Get Peg on the App Store.</a></p></details>
+        </div>
+      </section>
+      <div class="trust">
+        <p>No sign-in, nothing stored. Peg's server checks the workout and hands back a link; the workout travels inside it.</p>
+        <p class="checked">Steps checked November 2026.</p>
+      </div>
+    </main>
+    <footer class="foot">
+      <nav class="links" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="mailto:post@abello.no">post@abello.no</a>
+      </nav>
+    </footer>
+  </div>
+  <div class="sr-only" id="copy-status" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script>
+    const tablist = document.querySelector('.tabs');
+    const tabs = [...tablist.querySelectorAll('[role="tab"]')];
+    const clientForTab = tab => tab.getAttribute('aria-controls').replace(/-panel$/, '');
+    function selectClient(client, updateHash = false) {
+      tablist.dataset.client = client;
+      for (const tab of tabs) {
+        const selected = clientForTab(tab) === client;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected;
+      }
+      if (updateHash) history.replaceState(null, '', `#${client}`);
+    }
+    for (const [index, tab] of tabs.entries()) {
+      tab.addEventListener('click', () => selectClient(clientForTab(tab), true));
+      tab.addEventListener('keydown', event => {
+        let next;
+        if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+        else if (event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = tabs.length - 1;
+        else return;
+        event.preventDefault();
+        selectClient(clientForTab(tabs[next]), true);
+        tabs[next].focus();
+      });
+    }
+    const readHash = () => selectClient(location.hash === '#chatgpt' ? 'chatgpt' : 'claude');
+    window.addEventListener('hashchange', readHash);
+    readHash();
+
+    const status = document.getElementById('copy-status');
+    let announcement;
+    function announce(message) {
+      clearTimeout(announcement);
+      status.textContent = '';
+      announcement = setTimeout(() => { status.textContent = message; }, 30);
+    }
+    for (const button of document.querySelectorAll('[data-copy]')) {
+      const label = button.querySelector('span');
+      const accessibleLabel = button.getAttribute('aria-label');
+      let reset;
+      button.addEventListener('click', async () => {
+        const source = document.getElementById(button.dataset.copy);
+        let copied = false;
+        try {
+          await navigator.clipboard.writeText(source.textContent);
+          copied = true;
+        } catch {
+          const selection = window.getSelection();
+          const range = document.createRange();
+          range.selectNodeContents(source);
+          selection.removeAllRanges();
+          selection.addRange(range);
+          try { copied = document.execCommand('copy'); } catch {}
+          if (copied) selection.removeAllRanges();
+        }
+        if (!copied) {
+          announce('Text selected. Use your device’s Copy command.');
+          return;
+        }
+        clearTimeout(reset);
+        button.dataset.copied = '';
+        label.textContent = 'Copied';
+        button.setAttribute('aria-label', 'Copied');
+        announce('Copied');
+        reset = setTimeout(() => {
+          delete button.dataset.copied;
+          label.textContent = 'Copy';
+          button.setAttribute('aria-label', accessibleLabel);
+        }, 1500);
+      });
+    }
+  </script>
+</body>
+</html>
