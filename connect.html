@@ -10,11 +10,11 @@
   <meta name="color-scheme" content="light dark">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
   <style>
-    :root{color-scheme:light dark;--page:#fff;--ink:#0a0a0a;--secondary:#6b6b6b;--line:rgba(0,0,0,.08);--soft:#f5f5f5;--card:#000;--selected:#fff}
+@font-face{font-family:Manrope;src:url(/fonts/manrope-variable.woff2) format("woff2");font-weight:500 800;font-display:swap}
+:root{color-scheme:light dark;--page:#fff;--ink:#0a0a0a;--secondary:#6b6b6b;--line:rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--page:#0a0a0a;--ink:#f5f5f7;--secondary:#8e8e93;--line:rgba(255,255,255,.12)}}
+    :root{--soft:#f5f5f5;--card:#fff;--selected:#fff;--pill:#000;--pill-ink:#fff}
     *{box-sizing:border-box;margin:0}
     body{background:var(--page);color:var(--ink);font-family:Manrope,-apple-system,sans-serif;font-size:1rem;font-weight:500;line-height:1.55;-webkit-font-smoothing:antialiased}
     .wrap{max-width:680px;margin:0 auto;padding:0 1.5rem}
@@ -34,15 +34,16 @@
     .flow-arrow{font-size:1.125rem;line-height:1}
     .flow-arrow::before{content:"↓"}
     .link-chip{white-space:nowrap;border:1px solid var(--line);border-radius:.75rem;padding:.625rem .75rem;font-size:.8125rem;font-weight:700}
-    .card{width:12rem;aspect-ratio:4/5;background:var(--card);color:#fff;border:1px solid var(--line);border-radius:1.25rem;padding:1.25rem 1.125rem;display:flex;flex-direction:column;box-shadow:0 1rem 2rem rgba(0,0,0,.12)}
+    .card{width:12rem;aspect-ratio:4/5;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:1.25rem;padding:1.25rem 1.125rem;display:flex;flex-direction:column;box-shadow:0 1rem 2rem rgba(0,0,0,.12)}
     .wname{font-size:1rem;font-weight:800;letter-spacing:-.02em;line-height:1.3}
-    .wmeta{font-size:.6875rem;font-weight:600;color:#8e8e93;margin-top:.3125rem}
+    .wmeta{font-size:.6875rem;font-weight:600;color:var(--secondary);margin-top:.3125rem}
     .chart{flex:1;display:flex;align-items:center;padding:1.25rem 0}
     .chart svg{display:block;width:100%;height:auto}
-    .cbrand{display:flex;align-items:center;gap:.375rem}
+    .cbrand{display:flex;justify-content:flex-end;margin-bottom:.75rem}
     .cmark{display:flex;align-items:flex-end;gap:1.5px;height:11px}
-    .cmark i{display:block;width:2.5px;border-radius:1px;background:#fff}
-    .cbrand span{font-size:.5625rem;font-weight:800;letter-spacing:.22em;color:#8e8e93}
+    .cmark i{display:block;width:2.5px;border-radius:1px;background:var(--ink)}
+    .add-pill{align-self:flex-start;border-radius:999px;padding:.5rem .875rem;background:var(--pill);color:var(--pill-ink);font-size:.75rem;font-weight:800}
+    .chart svg{fill:var(--secondary)}
     .connector{padding:1.5rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
     .connector h2{font-size:.875rem;font-weight:700;letter-spacing:0}
     .url-row{display:flex;align-items:center;gap:.5rem;margin-top:.625rem;padding:5px 6px;border:1px solid var(--line);border-radius:14px;background:#f5f5f7}
@@ -94,7 +95,7 @@
       .flow-arrow::before{content:"→"}
     }
     @media (prefers-color-scheme:dark){
-      :root{--page:#000;--ink:#f5f5f7;--secondary:#8e8e93;--line:rgba(255,255,255,.16);--soft:#1c1c1e;--card:#1c1c1e;--selected:#3a3a3c}
+      :root{--soft:#1c1c1e;--card:#1c1c1e;--selected:#3a3a3c;--pill:#fff;--pill-ink:#000}
       .url-row{background:#1c1c1e}
     }
     @media (prefers-reduced-motion:reduce){
@@ -106,7 +107,7 @@
       :root{--line:var(--ink)}
       .note,.trust,.links a,.brand span{color:var(--ink)}
       .card{border-color:#8e8e93}
-      .card .wmeta,.card .cbrand span{color:#fff}
+      .card .wmeta{color:var(--ink)}
     }
   </style>
 </head>
@@ -128,10 +129,11 @@
         <div class="link-chip">ridepeg.com/w…</div>
         <span class="flow-arrow"></span>
         <div class="card">
+          <div class="cbrand"><div class="cmark"><i style="height:5px"></i><i style="height:11px"></i><i style="height:7px"></i><i style="height:9px"></i></div></div>
           <div class="wname">5 × 4 threshold</div>
-          <div class="wmeta">36 min</div>
-          <div class="chart"><svg viewBox="0 0 360 110" focusable="false"><path fill="#fff" d="M0 110V65L20 40V5H60V65H90V5H130V65H160V5H200V65H230V5H270V65H300V5H340V45L360 75V110Z"/></svg></div>
-          <div class="cbrand"><div class="cmark"><i style="height:5px"></i><i style="height:11px"></i><i style="height:7px"></i><i style="height:9px"></i></div><span>PEG</span></div>
+          <div class="wmeta">36 min · 3 sections</div>
+          <div class="chart"><svg viewBox="0 0 360 110" focusable="false"><rect x="0" y="75" width="9" height="35" rx="2"/><rect x="12" y="65" width="9" height="45" rx="2"/><rect x="24" y="55" width="9" height="55" rx="2"/><rect x="36" y="45" width="9" height="65" rx="2"/><rect x="48" y="5" width="9" height="105" rx="2"/><rect x="60" y="5" width="9" height="105" rx="2"/><rect x="72" y="5" width="9" height="105" rx="2"/><rect x="84" y="70" width="9" height="40" rx="2"/><rect x="96" y="70" width="9" height="40" rx="2"/><rect x="108" y="5" width="9" height="105" rx="2"/><rect x="120" y="5" width="9" height="105" rx="2"/><rect x="132" y="5" width="9" height="105" rx="2"/><rect x="144" y="70" width="9" height="40" rx="2"/><rect x="156" y="70" width="9" height="40" rx="2"/><rect x="168" y="5" width="9" height="105" rx="2"/><rect x="180" y="5" width="9" height="105" rx="2"/><rect x="192" y="5" width="9" height="105" rx="2"/><rect x="204" y="70" width="9" height="40" rx="2"/><rect x="216" y="70" width="9" height="40" rx="2"/><rect x="228" y="5" width="9" height="105" rx="2"/><rect x="240" y="5" width="9" height="105" rx="2"/><rect x="252" y="5" width="9" height="105" rx="2"/><rect x="264" y="70" width="9" height="40" rx="2"/><rect x="276" y="70" width="9" height="40" rx="2"/><rect x="288" y="5" width="9" height="105" rx="2"/><rect x="300" y="5" width="9" height="105" rx="2"/><rect x="312" y="5" width="9" height="105" rx="2"/><rect x="324" y="45" width="9" height="65" rx="2"/><rect x="336" y="60" width="9" height="50" rx="2"/><rect x="348" y="75" width="9" height="35" rx="2"/></svg></div>
+          <div class="add-pill">Add to Peg</div>
         </div>
       </div>
       <p class="sr-only">Describe your session in chat, get a workout link, and open it as a workout in Peg.</p>
@@ -152,14 +154,14 @@
         </div>
         <div class="panel" id="claude-panel" role="tabpanel" aria-labelledby="claude-tab" tabindex="0">
           <a class="button" href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Peg&amp;connectorUrl=https%3A%2F%2Fridepeg.com%2Fmcp" target="_blank" rel="noopener noreferrer">Add to Claude<span class="sr-only"> (opens in a new tab)</span></a>
-          <p class="note">Claude fills in the name and URL and shows a warning because the link came from outside. Check it says ridepeg.com, tap Continue, choose No sign-in, then Add.</p>
+          <p class="note">Claude fills in the name and URL and shows a warning because the link came from outside. Check it says ridepeg.com, tap Continue, leave Authentication as it is, then Add.</p>
           <p class="note">Workouts work right away; when you first ask about your rides, Claude asks you to approve in Peg with Face ID — no account needed.</p>
           <p class="manual">Or by hand, on claude.ai:</p>
           <ol class="steps">
             <li>Open <strong>Customize → Connectors</strong>.</li>
             <li>Tap <strong>+ Add</strong>, then <strong>Add custom connector</strong>.</li>
             <li>Name it <strong>Peg</strong>, paste the URL, tap <strong>Continue</strong>.</li>
-            <li>Set Authentication to <strong>No sign-in</strong>, then <strong>Add</strong>.</li>
+            <li>Leave Authentication as it is and tap <strong>Add</strong>.</li>
           </ol>
           <div class="note">
             <p>Add it once on the web or the desktop app. It shows up in the Claude iPhone app the next time you open it.</p>
@@ -172,7 +174,7 @@
           <ol class="steps">
             <li>On chatgpt.com, open <strong>Plugins</strong> and tap <strong>+</strong>, then <strong>Add custom MCP server</strong>.</li>
             <li>Name it <strong>Peg</strong> and paste the URL.</li>
-            <li>Choose <strong>No authentication</strong>, tick <strong>I understand and want to continue</strong>.</li>
+            <li>Choose <strong>OAuth</strong>, tick <strong>I understand and want to continue</strong>.</li>
             <li>Tap <strong>Create as a plugin</strong>, then install it.</li>
           </ol>
           <p class="note">ChatGPT only allows custom connectors on the web, and on Business or Enterprise plans for now.</p>
@@ -211,14 +213,14 @@
       <section class="section" aria-labelledby="help-heading">
         <h2 id="help-heading">If it doesn't work</h2>
         <div class="rows">
-          <details><summary>Claude says it can't reach Peg</summary><p>Check the URL ends in /mcp and Authentication is No sign-in. If you picked the wrong one, remove the connector and add it again — it can't be edited.</p></details>
+          <details><summary>Claude says it can't reach Peg</summary><p>Check the URL is https://ridepeg.com/mcp and Authentication wasn't set to No sign-in — with No sign-in, Claude can make workouts but can't ask Peg about your rides. Authentication can't be edited, so remove the connector and add it again.</p></details>
           <details><summary>It answers without making a link</summary><p>Switch Peg on for that chat (+ → Connectors in Claude, @Peg in ChatGPT), then ask again.</p></details>
           <details><summary>The link opens a web page</summary><p>That's expected the first time. Tap Open in Peg; iOS asks once whether to open the app.</p></details>
           <details><summary>I don't have Peg yet</summary><p><a href="https://apps.apple.com/app/id6794681979">Get Peg on the App Store.</a></p></details>
         </div>
       </section>
       <div class="trust">
-        <p>No sign-in, nothing stored. Peg's server checks the workout and hands back a link; the workout travels inside it.</p>
+        <p>No account. Making a workout stores nothing — it travels inside the link. Reading your rides needs a one-time approval in Peg, and you can disconnect any time in Peg's Settings.</p>
         <p class="checked">Steps checked November 2026.</p>
       </div>
     </main>
