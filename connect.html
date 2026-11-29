@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="apple-itunes-app" content="app-id=6794681979">
   <title>Peg — AI setup</title>
   <link rel="canonical" href="https://ridepeg.com/connect">
   <meta name="description" content="Connect Peg to Claude or ChatGPT. Describe a workout, get a link, and open it on your iPhone.">
@@ -151,6 +152,7 @@
         <div class="panel" id="claude-panel" role="tabpanel" aria-labelledby="claude-tab" tabindex="0">
           <a class="button" href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Peg&amp;connectorUrl=https%3A%2F%2Fridepeg.com%2Fmcp" target="_blank" rel="noopener noreferrer">Add to Claude<span class="sr-only"> (opens in a new tab)</span></a>
           <p class="note">Claude fills in the name and URL and shows a warning because the link came from outside. Check it says ridepeg.com, tap Continue, choose No sign-in, then Add.</p>
+          <p class="note">Workouts work right away; when you first ask about your rides, Claude asks you to approve in Peg with Face ID — no account needed.</p>
           <p class="manual">Or by hand, on claude.ai:</p>
           <ol class="steps">
             <li>Open <strong>Customize → Connectors</strong>.</li>
@@ -172,7 +174,7 @@
             <li>Choose <strong>No authentication</strong>, tick <strong>I understand and want to continue</strong>.</li>
             <li>Tap <strong>Create as a plugin</strong>, then install it.</li>
           </ol>
-          <p class="note">Adding a server is web-only, and not every ChatGPT plan offers it yet.</p>
+          <p class="note">ChatGPT only allows custom connectors on the web, and on Business or Enterprise plans for now.</p>
           <p class="in-chat">In a chat: type <strong>@</strong> and pick Peg.</p>
         </div>
       </section>
@@ -201,6 +203,7 @@
           <p class="row"><strong>It asks for your FTP</strong> if you haven't said it, so the watts are yours.</p>
           <p class="row"><strong>It sends a link.</strong> Tap it on your iPhone, then <strong>Open in Peg</strong>.</p>
           <p class="row"><strong>The workout lands in your library.</strong> It never starts a ride on its own — edit it or ride it when you're ready.</p>
+          <p class="row"><strong>The first time you ask about your rides,</strong> Claude asks you to approve in Peg with Face ID — no account needed.</p>
         </div>
       </section>
 
