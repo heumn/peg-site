@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="apple-itunes-app" content="app-id=6794681979">
-  <title>Peg — AI setup</title>
+  <title>Peg — Set up Claude or ChatGPT</title>
   <link rel="canonical" href="https://ridepeg.com/connect">
-  <meta name="description" content="Connect Peg to Claude or ChatGPT. Describe a workout, get a link, and open it on your iPhone.">
+  <meta name="description" content="Get workout links from Claude or ChatGPT. Open them in Peg on your iPhone.">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -120,11 +120,11 @@
       </a>
     </header>
     <main>
-      <h1>Ask for a workout.</h1>
-      <p class="sub">Tell Claude or ChatGPT the session you want. It sends back a link — tap it on your iPhone and the workout is in Peg.</p>
+      <h1>Connect Peg to Claude or ChatGPT.</h1>
+      <p class="sub">Describe your workout in chat. Tap the link on your iPhone to add it to Peg.</p>
 
       <div class="flow" aria-hidden="true">
-        <div class="bubble">5 × 4 min at threshold, my FTP is 270</div>
+        <div class="bubble">5 × 4 min at threshold. My FTP is 270 W.</div>
         <span class="flow-arrow"></span>
         <div class="link-chip">ridepeg.com/w…</div>
         <span class="flow-arrow"></span>
@@ -136,7 +136,7 @@
           <div class="add-pill">Add to Peg</div>
         </div>
       </div>
-      <p class="sr-only">Describe your session in chat, get a workout link, and open it as a workout in Peg.</p>
+      <p class="sr-only">The example uses a 270-watt FTP and five 4-minute threshold efforts. The preview shows 36 minutes, three sections and “Add to Peg”.</p>
 
       <section class="connector" aria-labelledby="connector-heading">
         <h2 id="connector-heading">Connector URL</h2>
@@ -154,47 +154,47 @@
         </div>
         <div class="panel" id="claude-panel" role="tabpanel" aria-labelledby="claude-tab" tabindex="0">
           <a class="button" href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Peg&amp;connectorUrl=https%3A%2F%2Fridepeg.com%2Fmcp" target="_blank" rel="noopener noreferrer">Add to Claude<span class="sr-only"> (opens in a new tab)</span></a>
-          <p class="note">Claude fills in the name and URL and shows a warning because the link came from outside. Check it says ridepeg.com, tap Continue, leave Authentication as it is, then Add.</p>
-          <p class="note">Workouts work right away; when you first ask about your rides, Claude asks you to approve in Peg with Face ID — no account needed.</p>
-          <p class="manual">Or by hand, on claude.ai:</p>
+          <p class="note">Claude fills in the name and URL and warns you about the external link. Check that the domain is ridepeg.com. Tap Continue, leave Authentication unchanged and tap Add.</p>
+          <p class="note">You get workout links right away. The first time you ask about your rides, Claude asks you to approve in Peg.</p>
+          <p class="manual">Manual setup on claude.ai</p>
           <ol class="steps">
             <li>Open <strong>Customize → Connectors</strong>.</li>
             <li>Tap <strong>+ Add</strong>, then <strong>Add custom connector</strong>.</li>
-            <li>Name it <strong>Peg</strong>, paste the URL, tap <strong>Continue</strong>.</li>
-            <li>Leave Authentication as it is and tap <strong>Add</strong>.</li>
+            <li>Name it <strong>Peg</strong>, paste the URL and tap <strong>Continue</strong>.</li>
+            <li>Leave Authentication unchanged and tap <strong>Add</strong>.</li>
           </ol>
           <div class="note">
-            <p>Add it once on the web or the desktop app. It shows up in the Claude iPhone app the next time you open it.</p>
+            <p>Add Peg once on the web or desktop. It appears next time you open Claude on your iPhone.</p>
             <p>Works on every Claude plan. Free plans allow one custom connector.</p>
           </div>
-          <p class="in-chat">In a chat: tap <strong>+ → Connectors</strong> and switch Peg on.</p>
+          <p class="in-chat">In a chat, tap <strong>+ → Connectors</strong> and switch on Peg.</p>
         </div>
         <div class="panel" id="chatgpt-panel" role="tabpanel" aria-labelledby="chatgpt-tab" tabindex="0" hidden>
           <a class="button secondary" href="https://chatgpt.com/plugins" target="_blank" rel="noopener noreferrer">Open ChatGPT plugins<span class="sr-only"> (opens in a new tab)</span></a>
           <ol class="steps">
-            <li>On chatgpt.com, open <strong>Plugins</strong> and tap <strong>+</strong>, then <strong>Add custom MCP server</strong>.</li>
+            <li>On chatgpt.com, open <strong>Plugins</strong>. Tap <strong>+</strong>, then <strong>Add custom MCP server</strong>.</li>
             <li>Name it <strong>Peg</strong> and paste the URL.</li>
-            <li>Choose <strong>OAuth</strong>, tick <strong>I understand and want to continue</strong>.</li>
+            <li>Choose <strong>OAuth</strong> and tick <strong>I understand and want to continue</strong>.</li>
             <li>Tap <strong>Create as a plugin</strong>, then install it.</li>
           </ol>
-          <p class="note">ChatGPT only allows custom connectors on the web, and on Business or Enterprise plans for now.</p>
-          <p class="in-chat">In a chat: type <strong>@</strong> and pick Peg.</p>
+          <p class="note">For now, custom connectors require ChatGPT on the web and a Business or Enterprise plan.</p>
+          <p class="in-chat">In a chat, type <strong>@</strong> and pick Peg.</p>
         </div>
       </section>
 
       <section class="section" aria-labelledby="prompts-heading">
-        <h2 id="prompts-heading">Try one of these</h2>
+        <h2 id="prompts-heading">Try a prompt</h2>
         <div class="prompts">
           <div class="prompt">
-            <p id="prompt-threshold">5 × 4 minutes at threshold. My FTP is 270.</p>
+            <p id="prompt-threshold">5 × 4 minutes at threshold. My FTP is 270 W.</p>
             <button class="button copy" type="button" data-copy="prompt-threshold" aria-label="Copy threshold prompt"><svg class="check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3 8 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Copy</span></button>
           </div>
           <div class="prompt">
-            <p id="prompt-endurance">45 minutes of endurance with three 1-minute openers at the end.</p>
+            <p id="prompt-endurance">A 45-minute endurance ride ending with three 1-minute openers.</p>
             <button class="button copy" type="button" data-copy="prompt-endurance" aria-label="Copy endurance prompt"><svg class="check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3 8 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Copy</span></button>
           </div>
           <div class="prompt">
-            <p id="prompt-ronnestad">Rønnestad 30/15: three sets of thirteen. FTP 250.</p>
+            <p id="prompt-ronnestad">Three sets of 13 Rønnestad 30/15 intervals. FTP 250 W.</p>
             <button class="button copy" type="button" data-copy="prompt-ronnestad" aria-label="Copy Rønnestad prompt"><svg class="check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3 8 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Copy</span></button>
           </div>
         </div>
@@ -203,24 +203,24 @@
       <section class="section" aria-labelledby="next-heading">
         <h2 id="next-heading">What happens next</h2>
         <div class="rows">
-          <p class="row"><strong>It asks for your FTP</strong> if you haven't said it, so the watts are yours.</p>
-          <p class="row"><strong>It sends a link.</strong> Tap it on your iPhone, then <strong>Open in Peg</strong>.</p>
-          <p class="row"><strong>The workout lands in your library.</strong> It never starts a ride on its own — edit it or ride it when you're ready.</p>
-          <p class="row"><strong>The first time you ask about your rides,</strong> Claude asks you to approve in Peg with Face ID — no account needed.</p>
+          <p class="row"><strong>Share your FTP if asked.</strong> Your assistant uses it to convert percentages to watts.</p>
+          <p class="row"><strong>Tap the link on your iPhone.</strong> If a preview opens, tap <strong>Open in Peg</strong>.</p>
+          <p class="row"><strong>Peg saves the workout in your library.</strong> Edit or ride it when you’re ready. The link never starts a ride.</p>
+          <p class="row"><strong>“Connect Peg”</strong> lets your assistant read your recent rides and add workouts directly. Approve once in Peg with Face ID. Peg then uploads encrypted summaries of your last 30 days of rides.</p>
         </div>
       </section>
 
       <section class="section" aria-labelledby="help-heading">
-        <h2 id="help-heading">If it doesn't work</h2>
+        <h2 id="help-heading">Troubleshooting</h2>
         <div class="rows">
-          <details><summary>Claude says it can't reach Peg</summary><p>Check the URL is https://ridepeg.com/mcp and Authentication wasn't set to No sign-in — with No sign-in, Claude can make workouts but can't ask Peg about your rides. Authentication can't be edited, so remove the connector and add it again.</p></details>
-          <details><summary>It answers without making a link</summary><p>Switch Peg on for that chat (+ → Connectors in Claude, @Peg in ChatGPT), then ask again.</p></details>
-          <details><summary>The link opens a web page</summary><p>That's expected the first time. Tap Open in Peg; iOS asks once whether to open the app.</p></details>
-          <details><summary>I don't have Peg yet</summary><p><a href="https://apps.apple.com/app/id6794681979">Get Peg on the App Store.</a></p></details>
+          <details><summary>Claude says it can’t reach Peg</summary><p>Check the URL is https://ridepeg.com/mcp. With Authentication set to No sign-in, Claude can make workouts but can’t read rides. You can’t edit Authentication. Remove the connector and add it again.</p></details>
+          <details><summary>I got a reply but no link</summary><p>In Claude, switch on Peg under + → Connectors. In ChatGPT, type @Peg. Ask again.</p></details>
+          <details><summary>The link opens a web page</summary><p>Tap Open in Peg. iOS may ask once whether to open Peg.</p></details>
+          <details><summary>I don’t have Peg yet</summary><p><a href="https://apps.apple.com/app/id6794681979">Get Peg on the App Store</a></p></details>
         </div>
       </section>
       <div class="trust">
-        <p>No account. Making a workout stores nothing — it travels inside the link. Reading your rides needs a one-time approval in Peg, and you can disconnect any time in Peg's Settings.</p>
+        <p>No Peg account needed. The link contains the workout. Peg’s server saves nothing for that link. Disconnect anytime in Peg under Settings → Claude &amp; ChatGPT.</p>
         <p class="checked">Steps checked November 2026.</p>
       </div>
     </main>
