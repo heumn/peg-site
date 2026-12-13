@@ -4,23 +4,26 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Peg — Privacy</title>
 <link rel="canonical" href="https://ridepeg.com/privacy">
-<link rel="icon" type="image/png" href="peg-icon-256.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
+@font-face{font-family:Manrope;src:url(/fonts/manrope-variable.woff2) format("woff2");font-weight:500 800;font-display:swap}
+:root{color-scheme:light dark;--page:#fff;--ink:#0a0a0a;--secondary:#6b6b6b;--line:rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--page:#0a0a0a;--ink:#f5f5f7;--secondary:#8e8e93;--line:rgba(255,255,255,.12)}}
 *{box-sizing:border-box;margin:0}
-body{background:#fff;color:#0a0a0a;font-family:Manrope,-apple-system,sans-serif;
+body{background:var(--page);color:var(--ink);font-family:Manrope,-apple-system,sans-serif;
      -webkit-font-smoothing:antialiased}
 .wrap{max-width:680px;margin:0 auto;padding:0 24px 96px}
 .brand{display:flex;align-items:center;gap:10px;padding-top:56px;text-decoration:none}
 .mark{display:flex;align-items:flex-end;gap:2.5px;height:16px}
-.mark i{display:block;width:4px;border-radius:2px;background:#0a0a0a}
-.brand span{font-size:13px;font-weight:800;letter-spacing:.24em;color:#6b6b6b}
+.mark i{display:block;width:4px;border-radius:2px;background:var(--ink)}
+.brand span{font-size:13px;font-weight:800;letter-spacing:.24em;color:var(--secondary)}
 h1{font-size:clamp(36px,7vw,52px);font-weight:800;letter-spacing:-.03em;margin-top:88px}
-p{font-size:17px;line-height:1.6;color:#6b6b6b;font-weight:500;margin-top:22px;max-width:36em}
-a{color:#0a0a0a}
-b{color:#0a0a0a;font-weight:700}
+h2{font-size:19px;font-weight:800;letter-spacing:-.01em;color:var(--ink);margin-top:48px}
+h2+p{margin-top:10px}
+p{font-size:17px;line-height:1.6;color:var(--secondary);font-weight:500;margin-top:22px;max-width:36em}
+a{color:var(--ink)}
+b{color:var(--ink);font-weight:700}
 </style>
 
 <div class="wrap">
@@ -29,20 +32,66 @@ b{color:#0a0a0a;font-weight:700}
     <span>PEG</span>
   </a>
 
-  <h1>Peg collects nothing.</h1>
-  <p>Your workouts, ride history, and sensor pairings are stored only on your
-  device. The app has no account system, no analytics, no ads, no third-party
-  code, and no data collection of its own.</p>
-  <p>Bluetooth is used for one thing: talking to your trainer and heart rate
-  monitor, locally.</p>
-  <p><b>Strava, if you use it.</b> Uploading a ride to Strava is always your
-  tap, never automatic. The ride file goes to Strava under
-  <a href="https://www.strava.com/legal/privacy">Strava's privacy policy</a>;
-  Peg's sign-in relay passes the authorization through and stores nothing.
-  Disconnect anytime from your Strava settings.</p>
-  <p>If the app crashes, Apple may share an anonymous crash report with the
-  developer — only if you have opted in to sharing analytics with app
-  developers in iOS Settings.</p>
-  <p>Questions: <a href="mailto:post@abello.no">post@abello.no</a></p>
+  <h1>Your privacy</h1>
+  <p>Last updated 13 December 2026</p>
+
+  <h2>On your iPhone</h2>
+  <p>Your iPhone stores your workouts, ride history and sensor pairings.
+  Peg has no accounts, ads, analytics SDKs or third-party code.</p>
+  <p>Peg uses Bluetooth only for your trainer and heart rate strap.</p>
+
+  <h2>If you link Strava</h2>
+  <p>Peg sends your ride file to Strava when you tap “Upload to Strava”
+  or after each ride if you turn on “Upload rides automatically”.
+  <a href="https://www.strava.com/legal/privacy">Strava’s privacy policy</a> applies.</p>
+  <p>Peg’s relay exchanges your Strava sign-in code for tokens
+  and stores nothing. The tokens stay on your iPhone.</p>
+
+  <h2>Shake to report a problem</h2>
+  <p>Peg shows you the whole report before anything is sent. If you tap
+  “Send to developer”, Peg sends it: diagnostics, the Bluetooth log, why Peg
+  last closed, and a screenshot of the screen you were on.
+  Reports are deleted automatically after 90 days.</p>
+
+  <h2>Workout links</h2>
+  <p>A ridepeg.com/w link contains the workout. Your assistant can make one
+  without signing in. ridepeg.com stores nothing for these links.</p>
+
+  <h2>If you connect Claude or ChatGPT</h2>
+  <p>Approve the connection in Peg with Face ID. No account, name or email needed.</p>
+  <p>Peg uploads a short summary of each ride from the past 30 days, then
+  one after each new ride. Rides older than 30 days are never uploaded.
+  Your iPhone encrypts each summary first.</p>
+  <p>Summaries include the date (no time of day), workout name, duration,
+  average and max power, kilojoules, planned duration, percentage completed
+  and your FTP. No heart rate, location or individual samples.</p>
+  <p>ridepeg.com stores each summary encrypted and can’t read it on its own.
+  The key stays on your iPhone. Your approved assistant holds a key that
+  unlocks summaries only while it is asking for them. Next to each encrypted
+  summary, ridepeg.com keeps its date and a random ID, so it can delete old ones.</p>
+  <p>Anthropic or OpenAI keeps what your assistant reads in your chat under
+  its own privacy policy. Workouts your assistant adds stay encrypted
+  on ridepeg.com until Peg picks them up.</p>
+  <p>Summaries and uncollected workouts are deleted after 90 days, even if
+  you stop opening Peg. Delete a ride in Peg and its summary is removed
+  at the next sync.</p>
+  <p>Disconnecting in Peg under Settings → Claude &amp; ChatGPT ends that assistant’s
+  access immediately. Disconnecting your last assistant deletes your summaries,
+  FTP and waiting workouts from ridepeg.com.</p>
+  <p>ridepeg.com also keeps the app’s public key, a hash of each assistant’s
+  access token and the date that assistant last used the connection.</p>
+
+  <h2>Crashes and closes</h2>
+  <p>Apple shares crash reports with the developer only if you opted in to
+  share analytics with developers in iOS Settings. Peg also notes on your
+  iPhone why it last closed. That note leaves your phone only inside a report
+  you choose to send.</p>
+
+  <h2>Sharing</h2>
+  <p>Peg doesn’t sell your data or share it beyond what’s described here.
+  No advertising.</p>
+
+  <h2>Contact</h2>
+  <p>abello AS (Norway) runs Peg. Questions? Email <a href="mailto:post@abello.no">post@abello.no</a>.</p>
 </div>
 </html>
